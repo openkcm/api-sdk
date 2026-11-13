@@ -20,6 +20,8 @@ permissions:
 jobs:
   check:
     uses: openkcm/build/.github/workflows/ci.lib.api.yaml@main
+    with:
+      run_task_tests: true
     secrets:
       APP_PUSH_TAG_ID: ${{ secrets.APP_PUSH_TAG_ID }}
       APP_PUSH_TAG_PRIVATE_KEY: ${{ secrets.APP_PUSH_TAG_PRIVATE_KEY }}
