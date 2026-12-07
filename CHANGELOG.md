@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.23.1](https://github.com/openkcm/api-sdk/compare/v0.23.0...v0.23.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump google.golang.org/grpc from 1.84.0 to 1.85.0 in the gomod-group group ([#138](https://github.com/openkcm/api-sdk/issues/138)) ([b98717f](https://github.com/openkcm/api-sdk/commit/b98717fa1b9fe7a95745009d51b2f17604d00538))
+* **deps:** update release-please-action to v5.0.0 and adjust GitHub App installation token generation ([2d3c08a](https://github.com/openkcm/api-sdk/commit/2d3c08aa847747a39d0db904307af5f81831dfdb))
+* pin actions to SHA ([#142](https://github.com/openkcm/api-sdk/issues/142)) ([bf5c22f](https://github.com/openkcm/api-sdk/commit/bf5c22f1a0f529215c752d3ba6e4f4c92c580007))
+
 ## [0.23.0](https://github.com/openkcm/api-sdk/compare/v0.22.0...v0.23.0) (2026-10-06)
 
 
