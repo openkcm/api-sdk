@@ -20,9 +20,15 @@ jobs:
       !startsWith(github.event.head_commit.message, 'fix(deps)') &&
       !startsWith(github.event.head_commit.message, 'chore(main): release')
     uses: openkcm/build/.github/workflows/release.manual.yaml@main
-    secrets: inherit
+    secrets:
+      APP_PUSH_TAG_ID: ${{ secrets.APP_PUSH_TAG_ID }}
+      APP_PUSH_TAG_PRIVATE_KEY: ${{ secrets.APP_PUSH_TAG_PRIVATE_KEY }}
 
   publish-release:
     if: github.event_name == 'pull_request'
     uses: openkcm/build/.github/workflows/release.lib.yaml@main
-    secrets: inherit
+    secrets:
+      APP_PUSH_TAG_ID: ${{ secrets.APP_PUSH_TAG_ID }}
+      APP_PUSH_TAG_PRIVATE_KEY: ${{ secrets.APP_PUSH_TAG_PRIVATE_KEY }}
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_KEY_ID: ${{ secrets.GPG_KEY_ID }}
