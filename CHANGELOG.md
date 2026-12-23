@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.23.2](https://github.com/openkcm/api-sdk/compare/v0.23.1...v0.23.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go from 1.36.12-20260825204119-511051f7f437.2 to 1.36.12-20261204210525-474a40234d2e.2 ([#147](https://github.com/openkcm/api-sdk/issues/147)) ([033fd21](https://github.com/openkcm/api-sdk/commit/033fd214b907d3b54949341b5b9ecf9057fb9bf7))
+* **deps:** bump google.golang.org/grpc from 1.85.0 to 1.86.0 in the gomod-group group across 1 directory ([#146](https://github.com/openkcm/api-sdk/issues/146)) ([675545f](https://github.com/openkcm/api-sdk/commit/675545fa4501f74f714c541c8ad0ad0ef033b4be))
+* **deps:** bump google.golang.org/grpc/cmd/protoc-gen-go-grpc from 1.6.1 to 1.6.2 in the gomod-group group ([#151](https://github.com/openkcm/api-sdk/issues/151)) ([e9dd6bd](https://github.com/openkcm/api-sdk/commit/e9dd6bdb425fabee171ac66fe6eec2ebc1ce8935))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.2 in the actions-group group ([#145](https://github.com/openkcm/api-sdk/issues/145)) ([e55fb48](https://github.com/openkcm/api-sdk/commit/e55fb4889c552045e38ca9353f37f30f5182ae31))
+* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.3 in the actions-group group ([#150](https://github.com/openkcm/api-sdk/issues/150)) ([fe0bc7f](https://github.com/openkcm/api-sdk/commit/fe0bc7f1f5aa6593bd0f52630ab7ed5ae7f8e334))
+* do not persist credentials during checkout ([#149](https://github.com/openkcm/api-sdk/issues/149)) ([85d754b](https://github.com/openkcm/api-sdk/commit/85d754bb0ff38caf0aa468ce85c00252906520cd))
+* explicitly handle required secrets instead of inheriting all ([#144](https://github.com/openkcm/api-sdk/issues/144)) ([1254167](https://github.com/openkcm/api-sdk/commit/125416735af7eab1ede814cd4495ff67da017dcd))
+
 ## [0.23.1](https://github.com/openkcm/api-sdk/compare/v0.23.0...v0.23.1) (2026-12-07)
 
 
