@@ -1,0 +1,294 @@
+edition = "2024";
+
+package kms.api.cmk.auditlog.events.v1;
+
+import "google/protobuf/timestamp.proto";
+import option "buf/validate/validate.proto";
+
+option go_package = "github.com/openkcm/api-sdk/proto/kms/api/cmk/auditlog/events/v1;auditlogeventsv1";
+
+// Actor types
+enum ActorType {
+  ACTOR_TYPE_UNSPECIFIED = 0;
+  ACTOR_TYPE_BUSINESS_USER = 1;
+  ACTOR_TYPE_SYSTEM = 2;
+}
+
+// User types
+enum UserType {
+  USER_TYPE_UNSPECIFIED = 0;
+  USER_TYPE_BUSINESS_USER = 1;
+  USER_TYPE_SYSTEM = 2;
+}
+
+// Login Methods
+enum LoginMethod {
+  LOGIN_METHOD_UNSPECIFIED = 0;
+  LOGIN_METHOD_OPEN_ID_CONNECT = 1;
+}
+
+// CMK Actions
+enum CMKAction {
+  CMK_ACTION_UNSPECIFIED = 0;
+  CMK_ACTION_ONBOARD = 1;
+  CMK_ACTION_BLOCK = 2;
+  CMK_ACTION_SHUTDOWN = 3;
+  CMK_ACTION_CSEKFALLBACK = 4;
+  CMK_ACTION_RESTORE = 5;
+  CMK_ACTION_KMS_ONBOARD = 6;
+  CMK_ACTION_KMS_OFFBOARD = 7;
+}
+
+// Common fields for all messages
+message Common {
+  // Timestamp of the event
+  google.protobuf.Timestamp timestamp = 1 [(buf.validate.field).required = true];
+
+  // Who or What triggered the event
+  string actor_id = 2;
+  ActorType actor_type = 3;
+
+  // The trace-id (32 lowercase hex characters, e.g., "4bf92f3577b34da6a3ce929d0e0e4736")
+  string trace_id = 4 [(buf.validate.field).string.pattern = "^([0-9a-f]{32})?$"];
+  // The span-id (16 lowercase hex characters, e.g., "00f067aa0ba902b7")
+  string span_id = 5 [(buf.validate.field).string.pattern = "^([0-9a-f]{16})?$"];
+
+  // Additional metadata for the event
+  map<string, string> metadata = 6;
+}
+
+// === Access Management === //
+
+// Login succeeded
+message LoginSucceeded {
+  Common common = 1 [(buf.validate.field).required = true];
+  string user_id = 2 [(buf.validate.field).required = true];
+  UserType user_type = 3 [(buf.validate.field).required = true];
+  LoginMethod method = 4 [(buf.validate.field).required = true];
+}
+// Login failed
+message LoginFailed {
+  Common common = 1 [(buf.validate.field).required = true];
+  string user_id = 2 [(buf.validate.field).required = true];
+  UserType user_type = 3 [(buf.validate.field).required = true];
+  LoginMethod method = 4 [(buf.validate.field).required = true];
+  string reason = 5;
+}
+// Unauthenticated request (HTTP 401)
+message UnauthenticatedRequest {
+  Common common = 1 [(buf.validate.field).required = true];
+  string user_id = 2;
+  UserType user_type = 3;
+}
+// Access granted
+message AccessGranted {
+  Common common = 1 [(buf.validate.field).required = true];
+  string user_id = 2 [(buf.validate.field).required = true];
+  UserType user_type = 3 [(buf.validate.field).required = true];
+  string resource = 4 [(buf.validate.field).required = true];
+  string action = 5 [(buf.validate.field).required = true];
+}
+// Access denied
+message AccessDenied {
+  Common common = 1 [(buf.validate.field).required = true];
+  string user_id = 2 [(buf.validate.field).required = true];
+  UserType user_type = 3 [(buf.validate.field).required = true];
+  string resource = 4 [(buf.validate.field).required = true];
+  string action = 5 [(buf.validate.field).required = true];
+  string reason = 6;
+}
+
+// === Tenant Operations === //
+
+// Tenant created
+message TenantCreated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+}
+// Tenant updated
+message TenantUpdated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string property_name = 3 [(buf.validate.field).required = true];
+  string old_value = 4 [(buf.validate.field).required = true];
+  string new_value = 5 [(buf.validate.field).required = true];
+}
+// Tenant deleted
+message TenantDeleted {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+}
+
+// === Customer Managed Key (CMK) Operations === //
+
+// CMK got created
+message CMKCreated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+// CMK got rotated
+message CMKRotated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+// CMK has become unavailable
+message CMKUnavailable {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+// CMK has become available
+message CMKAvailable {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+// CMK got disabled
+message CMKDisabled {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+// CMK got enabled
+message CMKEnabled {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+// CMK got deleted
+message CMKDeleted {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string cmk_id = 3 [(buf.validate.field).required = true];
+}
+
+// === System Operations === //
+
+// System onboarded to CMK
+message SystemOnboarded {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string system_id = 3 [(buf.validate.field).required = true];
+  string cmk_id = 4 [(buf.validate.field).required = true];
+}
+// System switched CMK
+message SystemSwitched {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string system_id = 3 [(buf.validate.field).required = true];
+  string cmk_id_old = 4 [(buf.validate.field).required = true];
+  string cmk_id_new = 5 [(buf.validate.field).required = true];
+}
+// System updated due to CMK action
+message SystemUpdated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string system_id = 3 [(buf.validate.field).required = true];
+  string cmk_id = 4 [(buf.validate.field).required = true];
+  CMKAction cmk_action = 5 [(buf.validate.field).required = true];
+}
+// System offboarded from CMK
+message SystemOffboarded {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string system_id = 3 [(buf.validate.field).required = true];
+  string cmk_id = 4 [(buf.validate.field).required = true];
+}
+// System got detached after offboarding failed
+message SystemDetached {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string system_id = 3 [(buf.validate.field).required = true];
+  string cmk_id = 4 [(buf.validate.field).required = true];
+  string kms_system_id = 5 [(buf.validate.field).required = true];
+}
+
+// === Data Operations (only generic data, no personal data) === //
+
+// Data created
+message DataCreated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string object_type = 3 [(buf.validate.field).required = true];
+  string object_id = 4 [(buf.validate.field).required = true];
+  string attribute = 5 [(buf.validate.field).required = true];
+  string value = 6;
+}
+// Data read
+message DataRead {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string object_type = 3 [(buf.validate.field).required = true];
+  string object_id = 4 [(buf.validate.field).required = true];
+  string attribute = 5 [(buf.validate.field).required = true];
+  string value = 6;
+}
+// Data updated
+message DataUpdated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string object_type = 3 [(buf.validate.field).required = true];
+  string object_id = 4 [(buf.validate.field).required = true];
+  string attribute = 5 [(buf.validate.field).required = true];
+  string old_value = 6;
+  string new_value = 7;
+}
+// Data deleted
+message DataDeleted {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string object_type = 3 [(buf.validate.field).required = true];
+  string object_id = 4 [(buf.validate.field).required = true];
+  string attribute = 5 [(buf.validate.field).required = true];
+  string value = 6;
+}
+
+// === Personal Data Operations === //
+
+// Personal data created
+message PersonalDataCreated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string data_subject_type = 3 [(buf.validate.field).required = true];
+  string data_subject_id = 4 [(buf.validate.field).required = true];
+  string object_type = 5 [(buf.validate.field).required = true];
+  string object_id = 6 [(buf.validate.field).required = true];
+  string attribute = 7 [(buf.validate.field).required = true];
+  string value = 8;
+}
+// Personal data read
+message PersonalDataRead {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string data_subject_type = 3 [(buf.validate.field).required = true];
+  string data_subject_id = 4 [(buf.validate.field).required = true];
+  string object_type = 5 [(buf.validate.field).required = true];
+  string object_id = 6 [(buf.validate.field).required = true];
+  string attribute = 7 [(buf.validate.field).required = true];
+  string value = 8;
+}
+// Personal data updated
+message PersonalDataUpdated {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string data_subject_type = 3 [(buf.validate.field).required = true];
+  string data_subject_id = 4 [(buf.validate.field).required = true];
+  string object_type = 5 [(buf.validate.field).required = true];
+  string object_id = 6 [(buf.validate.field).required = true];
+  string attribute = 7 [(buf.validate.field).required = true];
+  string old_value = 8;
+  string new_value = 9;
+}
+// Personal data deleted
+message PersonalDataDeleted {
+  Common common = 1 [(buf.validate.field).required = true];
+  string tenant_id = 2 [(buf.validate.field).required = true];
+  string data_subject_type = 3 [(buf.validate.field).required = true];
+  string data_subject_id = 4 [(buf.validate.field).required = true];
+  string object_type = 5 [(buf.validate.field).required = true];
+  string object_id = 6 [(buf.validate.field).required = true];
+  string attribute = 7 [(buf.validate.field).required = true];
+  string value = 8;
+}
